@@ -1,6 +1,20 @@
 import SwiftUI
 import AppKit
 
+enum AppMetadata {
+    static var versionLabel: String {
+        versionLabel(for: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
+    }
+
+    static func versionLabel(for version: String?) -> String {
+        guard let version, !version.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return "Version unavailable"
+        }
+
+        return "Version \(version)"
+    }
+}
+
 struct MainWindowView: View {
     @Environment(ConversionStore.self) private var store
     @Environment(\.openSettings) private var openSettings
@@ -163,7 +177,7 @@ struct MainWindowView: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Settings")
                         .font(TypeScale.bodySemibold)
-                    Text("Version 0.1.1")
+                    Text(AppMetadata.versionLabel)
                         .font(TypeScale.caption)
                         .foregroundStyle(.secondary)
                 }

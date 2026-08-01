@@ -27,13 +27,14 @@ fi
 command -v xcodebuild >/dev/null || { echo "Xcode command line tools are required." >&2; exit 1; }
 command -v security >/dev/null || { echo "The macOS security tool is required." >&2; exit 1; }
 
-VERSION="$(
-  xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release -showBuildSettings 2>/dev/null |
-    awk -F ' = ' '/ MARKETING_VERSION = / { print $2; exit }'
+BUILD_SETTINGS="$(
+  xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release -showBuildSettings 2>/dev/null
 )"
+VERSION="$(printf '%s\n' "$BUILD_SETTINGS" | awk -F ' = ' '/ MARKETING_VERSION = / { print $2; exit }')"
+BUILD_NUMBER="$(printf '%s\n' "$BUILD_SETTINGS" | awk -F ' = ' '/ CURRENT_PROJECT_VERSION = / { print $2; exit }')"
 
-if [[ -z "$VERSION" ]]; then
-  echo "Could not read MARKETING_VERSION from the Xcode project." >&2
+if [[ -z "$VERSION" || -z "$BUILD_NUMBER" ]]; then
+  echo "Could not read the release version and build number from the Xcode project." >&2
   exit 1
 fi
 
@@ -43,6 +44,39 @@ EXPORT_PATH="$OUTPUT_DIR/notarized"
 OPTIONS_PATH="$OUTPUT_DIR/NotarizeOptions.plist"
 ZIP_PATH="$OUTPUT_DIR/Markdown-Maker-macOS.zip"
 CHECKSUM_PATH="$ZIP_PATH.sha256"
+
+verify_bundle_metadata() {
+  local app_path="$1"
+  local label="$2"
+  local actual_version
+  local actual_build
+
+  actual_version="$(plutil -extract CFBundleShortVersionString raw "$app_path/Contents/Info.plist")"
+  actual_build="$(plutil -extract CFBundleVersion raw "$app_path/Contents/Info.plist")"
+
+  if [[ "$actual_version" != "$VERSION" || "$actual_build" != "$BUILD_NUMBER" ]]; then
+    echo "$label has version $actual_version build $actual_build; expected $VERSION build $BUILD_NUMBER." >&2
+    exit 1
+  fi
+}
+
+verify_source_version_labels() {
+  local matches
+
+  matches="$(
+    find "$ROOT_DIR/MarkdownMaker" -type f -name '*.swift' \
+      -exec grep -EnH 'Version[[:space:]]+[0-9]+\.[0-9]+\.[0-9]+' {} + || true
+  )"
+
+  if [[ -n "$matches" ]]; then
+    echo "Hard-coded app version label found in Swift source:" >&2
+    printf '%s\n' "$matches" >&2
+    echo "Read the visible version from the app bundle instead." >&2
+    exit 1
+  fi
+}
+
+verify_source_version_labels
 
 if [[ -e "$OUTPUT_DIR" ]]; then
   echo "Output already exists: $OUTPUT_DIR" >&2
@@ -103,6 +137,10 @@ xcodebuild \
   OTHER_CODE_SIGN_FLAGS='--timestamp' \
   archive
 
+verify_bundle_metadata \
+  "$ARCHIVE_PATH/Products/Applications/MarkdownMaker.app" \
+  "Archived app"
+
 echo "Uploading to Apple for notarization..."
 xcodebuild \
   -exportArchive \
@@ -130,6 +168,7 @@ done
 APP_PATH="$EXPORT_PATH/MarkdownMaker.app"
 
 echo "Validating the notarized app..."
+verify_bundle_metadata "$APP_PATH" "Notarized app"
 xcrun stapler validate "$APP_PATH"
 codesign --verify --deep --strict --verbose=2 "$APP_PATH"
 spctl --assess --type execute --verbose=4 "$APP_PATH"

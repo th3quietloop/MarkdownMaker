@@ -49,3 +49,14 @@ final class ConverterTests: XCTestCase {
         XCTAssertEqual(output, "Caption")
     }
 }
+
+final class AppMetadataTests: XCTestCase {
+    func testFormatsVersionFromBundleMetadata() {
+        XCTAssertEqual(AppMetadata.versionLabel(for: "0.1.2"), "Version 0.1.2")
+    }
+
+    func testUsesFallbackWhenVersionIsMissing() {
+        XCTAssertEqual(AppMetadata.versionLabel(for: nil), "Version unavailable")
+        XCTAssertEqual(AppMetadata.versionLabel(for: "  "), "Version unavailable")
+    }
+}
