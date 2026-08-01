@@ -2,6 +2,7 @@
 
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-111111)](https://www.apple.com/macos/)
 [![SwiftUI](https://img.shields.io/badge/SwiftUI-native-F05138)](https://developer.apple.com/xcode/swiftui/)
+[![CI](https://github.com/th3quietloop/MarkdownMaker/actions/workflows/ci.yml/badge.svg)](https://github.com/th3quietloop/MarkdownMaker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
 Markdown Maker is a free, open-source macOS utility that turns pasted text, individual files, and whole folders into clean Markdown. It runs locally, needs no account, and makes no network requests.

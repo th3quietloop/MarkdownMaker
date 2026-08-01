@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-analyze:
+    name: Test and Analyze
+    runs-on: macos-14
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: |
+          xcodebuild \
+            -project MarkdownMaker.xcodeproj \
+            -scheme MarkdownMaker \
+            -destination 'platform=macOS' \
+            test
+
+      - name: Run Xcode Analyze
+        run: |
+          xcodebuild \
+            -project MarkdownMaker.xcodeproj \
+            -scheme MarkdownMaker \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            analyze
