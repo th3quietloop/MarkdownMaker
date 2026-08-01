@@ -1,0 +1,533 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F20000000000000000000001 /* MarkdownMakerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000001 /* MarkdownMakerApp.swift */; };
+		F20000000000000000000002 /* ConversionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000002 /* ConversionStore.swift */; };
+		F20000000000000000000003 /* BulkItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000003 /* BulkItem.swift */; };
+		F20000000000000000000004 /* ConversionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000004 /* ConversionEngine.swift */; };
+		F20000000000000000000005 /* FormatDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000005 /* FormatDetector.swift */; };
+		F20000000000000000000006 /* HTMLToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000006 /* HTMLToMarkdown.swift */; };
+		F20000000000000000000007 /* PDFExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000007 /* PDFExtractor.swift */; };
+		F20000000000000000000008 /* RTFConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000008 /* RTFConverter.swift */; };
+		F20000000000000000000009 /* AttributedStringToMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000009 /* AttributedStringToMarkdown.swift */; };
+		F20000000000000000000010 /* TextUtilService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000010 /* TextUtilService.swift */; };
+		F20000000000000000000011 /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000011 /* MenuBarPopoverView.swift */; };
+		F20000000000000000000012 /* QuickPasteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000012 /* QuickPasteView.swift */; };
+		F20000000000000000000013 /* FileConvertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000013 /* FileConvertView.swift */; };
+		F20000000000000000000014 /* BulkExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000014 /* BulkExportView.swift */; };
+		F20000000000000000000015 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000015 /* SettingsView.swift */; };
+		F20000000000000000000016 /* DropZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000016 /* DropZone.swift */; };
+		F20000000000000000000018 /* SharedViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000018 /* SharedViews.swift */; };
+		F20000000000000000000020 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000020 /* OnboardingView.swift */; };
+		F20000000000000000000021 /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000021 /* MainWindowView.swift */; };
+		F20000000000000000000022 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000022 /* DesignTokens.swift */; };
+		F20000000000000000000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000019 /* Assets.xcassets */; };
+		FA200000000000000000001 /* ConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA100000000000000000001 /* ConverterTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FA000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F70000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F80000000000000000000001;
+			remoteInfo = MarkdownMaker;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F10000000000000000000001 /* MarkdownMakerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownMakerApp.swift; sourceTree = "<group>"; };
+		F10000000000000000000002 /* ConversionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversionStore.swift; sourceTree = "<group>"; };
+		F10000000000000000000003 /* BulkItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulkItem.swift; sourceTree = "<group>"; };
+		F10000000000000000000004 /* ConversionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversionEngine.swift; sourceTree = "<group>"; };
+		F10000000000000000000005 /* FormatDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatDetector.swift; sourceTree = "<group>"; };
+		F10000000000000000000006 /* HTMLToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLToMarkdown.swift; sourceTree = "<group>"; };
+		F10000000000000000000007 /* PDFExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFExtractor.swift; sourceTree = "<group>"; };
+		F10000000000000000000008 /* RTFConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTFConverter.swift; sourceTree = "<group>"; };
+		F10000000000000000000009 /* AttributedStringToMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedStringToMarkdown.swift; sourceTree = "<group>"; };
+		F10000000000000000000010 /* TextUtilService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextUtilService.swift; sourceTree = "<group>"; };
+		F10000000000000000000011 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
+		F10000000000000000000012 /* QuickPasteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickPasteView.swift; sourceTree = "<group>"; };
+		F10000000000000000000013 /* FileConvertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileConvertView.swift; sourceTree = "<group>"; };
+		F10000000000000000000014 /* BulkExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulkExportView.swift; sourceTree = "<group>"; };
+		F10000000000000000000015 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F10000000000000000000016 /* DropZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropZone.swift; sourceTree = "<group>"; };
+		F10000000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F10000000000000000000018 /* SharedViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedViews.swift; sourceTree = "<group>"; };
+		F10000000000000000000020 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F10000000000000000000021 /* MainWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowView.swift; sourceTree = "<group>"; };
+		F10000000000000000000022 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
+		F10000000000000000000019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F90000000000000000000001 /* MarkdownMaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MarkdownMaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA100000000000000000001 /* ConverterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConverterTests.swift; sourceTree = "<group>"; };
+		FA900000000000000000001 /* MarkdownMakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MarkdownMakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F40000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA400000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F30000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				F30000000000000000000002 /* MarkdownMaker */,
+				FA300000000000000000001 /* MarkdownMakerTests */,
+				F30000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F30000000000000000000002 /* MarkdownMaker */ = {
+			isa = PBXGroup;
+			children = (
+				F10000000000000000000001 /* MarkdownMakerApp.swift */,
+				F10000000000000000000002 /* ConversionStore.swift */,
+				F10000000000000000000003 /* BulkItem.swift */,
+				F10000000000000000000004 /* ConversionEngine.swift */,
+				F10000000000000000000005 /* FormatDetector.swift */,
+				F10000000000000000000006 /* HTMLToMarkdown.swift */,
+				F10000000000000000000007 /* PDFExtractor.swift */,
+				F10000000000000000000008 /* RTFConverter.swift */,
+				F10000000000000000000009 /* AttributedStringToMarkdown.swift */,
+				F10000000000000000000010 /* TextUtilService.swift */,
+				F10000000000000000000011 /* MenuBarPopoverView.swift */,
+				F10000000000000000000012 /* QuickPasteView.swift */,
+				F10000000000000000000013 /* FileConvertView.swift */,
+				F10000000000000000000014 /* BulkExportView.swift */,
+				F10000000000000000000015 /* SettingsView.swift */,
+				F10000000000000000000016 /* DropZone.swift */,
+				F10000000000000000000018 /* SharedViews.swift */,
+				F10000000000000000000020 /* OnboardingView.swift */,
+				F10000000000000000000021 /* MainWindowView.swift */,
+				F10000000000000000000022 /* DesignTokens.swift */,
+				F10000000000000000000019 /* Assets.xcassets */,
+				F10000000000000000000017 /* Info.plist */,
+			);
+			path = MarkdownMaker;
+			sourceTree = "<group>";
+		};
+		F30000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F90000000000000000000001 /* MarkdownMaker.app */,
+				FA900000000000000000001 /* MarkdownMakerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FA300000000000000000001 /* MarkdownMakerTests */ = {
+			isa = PBXGroup;
+			children = (
+				FA100000000000000000001 /* ConverterTests.swift */,
+			);
+			path = MarkdownMakerTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F80000000000000000000001 /* MarkdownMaker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F60000000000000000000002 /* Build configuration list for PBXNativeTarget "MarkdownMaker" */;
+			buildPhases = (
+				F40000000000000000000001 /* Sources */,
+				F40000000000000000000002 /* Frameworks */,
+				F40000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MarkdownMaker;
+			productName = MarkdownMaker;
+			productReference = F90000000000000000000001 /* MarkdownMaker.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FA800000000000000000001 /* MarkdownMakerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA600000000000000000001 /* Build configuration list for PBXNativeTarget "MarkdownMakerTests" */;
+			buildPhases = (
+				FA400000000000000000001 /* Sources */,
+				FA400000000000000000002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FA800000000000000000002 /* PBXTargetDependency */,
+			);
+			name = MarkdownMakerTests;
+			productName = MarkdownMakerTests;
+			productReference = FA900000000000000000001 /* MarkdownMakerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F70000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					F80000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					FA800000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = F80000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = F60000000000000000000001 /* Build configuration list for PBXProject "MarkdownMaker" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F30000000000000000000001;
+			productRefGroup = F30000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F80000000000000000000001 /* MarkdownMaker */,
+				FA800000000000000000001 /* MarkdownMakerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F40000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F20000000000000000000019 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F40000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F20000000000000000000001 /* MarkdownMakerApp.swift in Sources */,
+				F20000000000000000000002 /* ConversionStore.swift in Sources */,
+				F20000000000000000000003 /* BulkItem.swift in Sources */,
+				F20000000000000000000004 /* ConversionEngine.swift in Sources */,
+				F20000000000000000000005 /* FormatDetector.swift in Sources */,
+				F20000000000000000000006 /* HTMLToMarkdown.swift in Sources */,
+				F20000000000000000000007 /* PDFExtractor.swift in Sources */,
+				F20000000000000000000008 /* RTFConverter.swift in Sources */,
+				F20000000000000000000009 /* AttributedStringToMarkdown.swift in Sources */,
+				F20000000000000000000010 /* TextUtilService.swift in Sources */,
+				F20000000000000000000011 /* MenuBarPopoverView.swift in Sources */,
+				F20000000000000000000012 /* QuickPasteView.swift in Sources */,
+				F20000000000000000000013 /* FileConvertView.swift in Sources */,
+				F20000000000000000000014 /* BulkExportView.swift in Sources */,
+				F20000000000000000000015 /* SettingsView.swift in Sources */,
+				F20000000000000000000016 /* DropZone.swift in Sources */,
+				F20000000000000000000018 /* SharedViews.swift in Sources */,
+				F20000000000000000000020 /* OnboardingView.swift in Sources */,
+				F20000000000000000000021 /* MainWindowView.swift in Sources */,
+				F20000000000000000000022 /* DesignTokens.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA400000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA200000000000000000001 /* ConverterTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FA800000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F80000000000000000000001 /* MarkdownMaker */;
+			targetProxy = FA000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F50000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F50000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		F50000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MarkdownMaker/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.markdownmaker.MarkdownMaker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F50000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MarkdownMaker/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.markdownmaker.MarkdownMaker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FA500000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.markdownmaker.MarkdownMakerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MarkdownMaker.app/Contents/MacOS/MarkdownMaker";
+			};
+			name = Debug;
+		};
+		FA500000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.markdownmaker.MarkdownMakerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MarkdownMaker.app/Contents/MacOS/MarkdownMaker";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F60000000000000000000001 /* Build configuration list for PBXProject "MarkdownMaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F50000000000000000000001 /* Debug */,
+				F50000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F60000000000000000000002 /* Build configuration list for PBXNativeTarget "MarkdownMaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F50000000000000000000003 /* Debug */,
+				F50000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FA600000000000000000001 /* Build configuration list for PBXNativeTarget "MarkdownMakerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA500000000000000000001 /* Debug */,
+				FA500000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F70000000000000000000001 /* Project object */;
+}

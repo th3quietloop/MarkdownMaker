@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a reproducible problem in Markdown Maker.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Do not attach private or employer-owned documents. Build a small synthetic sample when a file is needed.
+  - type: input
+    id: version
+    attributes:
+      label: Markdown Maker version
+      placeholder: 0.1.1
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 14.7
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Workflow
+      options:
+        - Quick Paste
+        - Convert a File
+        - Bulk Convert
+        - Recents
+        - Settings
+        - Build or installation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: Tell us what you did, what input format you used, and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Synthetic sample or notes
+      description: Paste a small safe sample or link to a public-domain fixture. Do not include personal data.

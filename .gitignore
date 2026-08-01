@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode user state and build output
+DerivedData/
+.build/
+build/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.xcarchive
+*.dSYM
+*.dSYM.zip
+
+# Packaged applications
+*.app
+*.dmg
+*.pkg
+*.zip
+
+# Signing material and local configuration
+*.cer
+*.p12
+*.mobileprovision
+.env
+.env.*
+!.env.example
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*~

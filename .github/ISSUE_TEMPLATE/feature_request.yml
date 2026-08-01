@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an improvement to an existing Markdown Maker workflow.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the workflow and who experiences the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What do you do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What change would help?
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Local-first expectation
+      options:
+        - label: This idea can preserve local processing and does not require analytics or document uploads.
