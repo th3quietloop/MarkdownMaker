@@ -18,6 +18,7 @@ build/
 *.dSYM.zip
 
 # Packaged applications
+dist/
 *.app
 *.dmg
 *.pkg

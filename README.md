@@ -8,6 +8,12 @@ Markdown Maker is a free, open-source macOS utility that turns pasted text, indi
 
 ![Markdown Maker converts HTML into readable Markdown in one native macOS window.](docs/images/quick-paste.png)
 
+## Download
+
+[**Download Markdown Maker for macOS**](https://github.com/th3quietloop/MarkdownMaker/releases/latest/download/Markdown-Maker-macOS.zip)
+
+Requires macOS 14 or later. Unzip the download, drag `MarkdownMaker.app` into Applications, and open it. The app is signed with Developer ID and notarized by Apple.
+
 ## Why it exists
 
 Copying rich text into a chatbot and asking it to "convert this to Markdown" should not be a workflow. Markdown Maker keeps that small task on the Mac where the source already lives.
@@ -61,7 +67,7 @@ xcodebuild \
   build
 ```
 
-The current release is source-first. A notarized, drag-to-Applications download requires a Developer ID certificate and is not published yet. The source build is ad-hoc signed for local development.
+The downloadable release is signed and notarized. Source builds remain ad-hoc signed so contributors can build locally without the maintainer's release certificate.
 
 ## Test
 
@@ -102,7 +108,7 @@ Bug reports and focused pull requests are welcome. Please use synthetic sample d
 
 ## Releases and updates
 
-Versioned source releases use GitHub tags and GitHub Releases. The signing, notarization, and future update path is documented in [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md).
+Versioned releases use GitHub tags and GitHub Releases. The signing, notarization, and future update path is documented in [docs/DISTRIBUTION.md](docs/DISTRIBUTION.md).
 
 ## License
 

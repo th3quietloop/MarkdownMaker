@@ -1,12 +1,10 @@
 # Distribution and Updates
 
-Markdown Maker currently ships as a source-first open-source project. This document separates the work that can happen on GitHub today from the Apple trust steps needed for a one-click binary download.
+Markdown Maker ships as a free, open-source project with both source archives and a signed, notarized macOS app. GitHub Releases is the download and update channel.
 
 ## Release channels
 
 ### Source release
-
-This channel is available now.
 
 1. Update `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`, and `CHANGELOG.md`.
 2. Run tests, a Release build, and Xcode Analyze.
@@ -18,21 +16,57 @@ GitHub automatically provides `.zip` and `.tar.gz` source downloads for each rel
 
 ### Signed binary release
 
-A drag-to-Applications download should be signed with a **Developer ID Application** certificate, use the hardened runtime, be notarized by Apple, and have the notarization ticket stapled to the app. An Apple Development certificate is not a substitute for Developer ID distribution.
+A drag-to-Applications download is signed with a **Developer ID Application** certificate, uses the hardened runtime, is notarized by Apple, and includes a stapled notarization ticket. An Apple Development certificate is not a substitute for Developer ID distribution.
 
 The release artifact should be a universal app containing both Apple silicon and Intel slices, which the current Release configuration already builds.
 
-## Binary release checklist
+## Automated binary release
+
+The release script keeps personal signing details out of source control. It discovers the installed Developer ID identity when it runs, extracts the team identifier locally, archives the universal app, uploads it to Apple, waits for notarization, exports the stapled app, validates it with Gatekeeper, and creates a ZIP plus SHA-256 checksum.
+
+Before running it:
+
+1. Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in Xcode.
+2. Update `CHANGELOG.md`.
+3. Confirm Xcode is signed into the paid Apple Developer account.
+4. Confirm a valid Developer ID Application certificate is installed.
+
+Then run:
+
+```bash
+./scripts/release-macos.sh
+```
+
+Artifacts are written to `dist/v<version>/`. The script refuses to overwrite an existing version folder.
+
+To publish a new GitHub release:
+
+```bash
+gh release create "v<version>" \
+  "dist/v<version>/Markdown-Maker-macOS.zip" \
+  "dist/v<version>/Markdown-Maker-macOS.zip.sha256" \
+  --title "Markdown Maker <version>" \
+  --notes-file release-notes.md
+```
+
+The stable download URL used by the README and portfolio is:
+
+```text
+https://github.com/th3quietloop/MarkdownMaker/releases/latest/download/Markdown-Maker-macOS.zip
+```
+
+## Manual binary release checklist
 
 1. Install a valid Developer ID Application certificate in the release keychain.
 2. Set a production bundle identifier and signing team in a release-only Xcode configuration.
 3. Archive the app in Release mode.
 4. Export with Developer ID signing and the hardened runtime enabled.
 5. Verify the signature and entitlements.
-6. Submit the ZIP or DMG to Apple with `notarytool`.
-7. Staple the accepted ticket.
-8. Verify with Gatekeeper on a second Mac or clean macOS user account.
-9. Publish the artifact and its SHA-256 checksum on the matching GitHub Release.
+6. Submit the archive to Apple through Xcode or submit a signed ZIP with `notarytool`.
+7. Export the accepted app and validate its stapled ticket.
+8. Create a new ZIP from the notarized, stapled app.
+9. Verify the packaged app with Gatekeeper on a second Mac or clean macOS user account.
+10. Publish the ZIP and its SHA-256 checksum on the matching GitHub Release.
 
 Useful validation commands:
 
@@ -42,7 +76,7 @@ codesign -dvvv --entitlements - MarkdownMaker.app
 spctl --assess --type execute --verbose=4 MarkdownMaker.app
 ```
 
-Package and notarize after the app is correctly signed:
+If using `notarytool`, package and notarize after the app is correctly signed:
 
 ```bash
 ditto -c -k --keepParent MarkdownMaker.app MarkdownMaker.zip
@@ -50,9 +84,11 @@ xcrun notarytool submit MarkdownMaker.zip \
   --keychain-profile "MARKDOWN_MAKER_NOTARY" \
   --wait
 xcrun stapler staple MarkdownMaker.app
+ditto -c -k --sequesterRsrc --keepParent \
+  MarkdownMaker.app Markdown-Maker-macOS.zip
 ```
 
-Never commit certificates, private keys, App Store Connect keys, notary credentials, or keychain exports.
+Never commit certificates, private keys, Apple team identifiers, App Store Connect keys, notary credentials, or keychain exports.
 
 ## Update strategy
 
